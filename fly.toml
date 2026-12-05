@@ -1,0 +1,22 @@
+# fly.toml app configuration file generated for abhishek-stock-alert on 2026-11-26T19:16:42+05:30
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'abhishek-stock-alert'
+primary_region = 'sin'
+
+[build]
+[env]
+  POLL_SECONDS = '20'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = '1gb'
+  cpus = 1
